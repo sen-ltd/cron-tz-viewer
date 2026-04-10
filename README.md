@@ -53,8 +53,8 @@ npm test
 
 ## 関連記事 / Articles
 
-- dev.to: *(TBD)*
-- note: *(TBD)*
+- dev.to (EN): [You Probably Don't Need a Timezone Library Anymore](https://dev.to/sendotltd/you-probably-dont-need-a-timezone-library-anymore-5hb7)
+- Zenn (JA): [cron の次回実行時刻を 5 タイムゾーンで並べて見るツールを作った](https://zenn.dev/sendotltd/articles/fed9b9097cdbb2)
 
 ## ライセンス / License
 
