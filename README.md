@@ -47,14 +47,9 @@ npm test
 
 `nextRuns` は minute-by-minute の愚直ループではなく、ミスマッチ時に次の大きな単位（分→時→日）へ **スナップ前進** する最適化をしており、年次 cron でもミリ秒で応答します。
 
-## デプロイ / Deployment
+## セルフホスト / Self-hosting
 
-本リポジトリは `*.sen.ltd` への CloudFront + S3 配信構成です。
-
-- `infrastructure/cloudformation/` に S3 バケット、CloudFront distribution、Route53 レコードを作る CFn テンプレート
-- `.github/workflows/deploy.yml` で main ブランチへの push で自動デプロイ（OIDC 経由）
-
-詳細は `infrastructure/cloudformation/README.md`（準備中）を参照。
+ビルド不要・ゼロ依存の静的サイトなので、任意の静的ホスティング（GitHub Pages、Netlify、Cloudflare Pages、S3+CloudFront、nginx など）にそのまま置けば動きます。`index.html` をエントリポイントに配信してください。
 
 ## 関連記事 / Articles
 
