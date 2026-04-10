@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  S3 bucket for cron-tz-viewer static site, served privately via CloudFront
+  Origin Access Identity.
+
+Mappings:
+  StageMap:
+    dev:
+      Host: cron-tz-viewer-dev.sen.ltd
+    prod:
+      Host: cron-tz-viewer.sen.ltd
+
+Parameters:
+  Stage:
+    Type: String
+    AllowedValues: [prod, dev]
+    Default: dev
+
+Resources:
+  CloudFrontOriginAccessIdentity:
+    Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+    Properties:
+      CloudFrontOriginAccessIdentityConfig:
+        Comment: !Ref AWS::StackName
+
+  S3Bucket:
+    DeletionPolicy: Retain
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !FindInMap [StageMap, !Ref Stage, Host]
+
+  S3BucketPolicy:
+    DependsOn:
+      - CloudFrontOriginAccessIdentity
+      - S3Bucket
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref S3Bucket
+      PolicyDocument:
+        Statement:
+          - Action: s3:GetObject
+            Effect: Allow
+            Resource: !Sub "arn:aws:s3:::${S3Bucket}/*"
+            Principal:
+              AWS: !Sub "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity ${CloudFrontOriginAccessIdentity}"
+
+Outputs:
+  BucketName:
+    Value: !Ref S3Bucket
+    Export:
+      Name: !Sub "${AWS::StackName}-bucket-name"
+  BucketDomainName:
+    Value: !GetAtt S3Bucket.DomainName
+    Export:
+      Name: !Sub "${AWS::StackName}-bucket-domain-name"
+  CloudFrontOriginAccessIdentityId:
+    Value: !Ref CloudFrontOriginAccessIdentity
+    Export:
+      Name: !Sub "${AWS::StackName}-cloudfront-oai-id"

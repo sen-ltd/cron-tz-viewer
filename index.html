@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cron TZ Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="title">Cron TZ Viewer</h1>
+      <p id="subtitle"></p>
+      <div class="lang-switch">
+        <label id="lang-label" for="lang-select"></label>
+        <select id="lang-select"></select>
+      </div>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <label id="cron-label" for="cron-input"></label>
+        <input
+          id="cron-input"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          value="*/5 * * * *"
+        />
+
+        <label id="tz-label" for="source-tz"></label>
+        <select id="source-tz"></select>
+
+        <button id="share-btn" type="button"></button>
+
+        <p id="error" class="error" hidden></p>
+      </section>
+
+      <section>
+        <h2 id="explanation-heading"></h2>
+        <div id="explanation" class="explanation"></div>
+      </section>
+
+      <section id="table-wrap">
+        <h2 id="next-heading"></h2>
+        <div class="table-scroll">
+          <table id="next-table">
+            <thead>
+              <tr></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="footer"></span>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
