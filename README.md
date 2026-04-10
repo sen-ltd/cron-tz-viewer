@@ -1,10 +1,10 @@
 # Cron TZ Viewer
 
-[![Demo](https://img.shields.io/badge/demo-cron--tz--viewer.sen.ltd-7cc4ff)](https://cron-tz-viewer.sen.ltd/)
+[![Demo](https://img.shields.io/badge/demo-sen.ltd%2Fportfolio%2Fcron--tz--viewer-7cc4ff)](https://sen.ltd/portfolio/cron-tz-viewer/)
 
 cron 式の次回実行時刻を **UTC / JST / PST / EST / CET** の 5 タイムゾーンで横並びに比較できる静的 Web ツール。ゼロ依存、ビルド不要、pure HTML/CSS/JS。
 
-**Live demo**: https://cron-tz-viewer.sen.ltd/
+**Live demo**: https://sen.ltd/portfolio/cron-tz-viewer/
 
 ![Screenshot](./docs/screenshot.png)
 
