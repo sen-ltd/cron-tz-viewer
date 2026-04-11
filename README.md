@@ -6,7 +6,7 @@ cron 式の次回実行時刻を **UTC / JST / PST / EST / CET** の 5 タイム
 
 **Live demo**: https://sen.ltd/portfolio/cron-tz-viewer/
 
-![Screenshot](./docs/screenshot.png)
+![Screenshot](./assets/screenshot.png)
 
 > A static web tool that compares the next cron execution times across UTC/JST/PST/EST/CET — for developers working with scheduled jobs on servers in multiple timezones. Zero dependencies, no build step.
 
